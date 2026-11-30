@@ -1,5 +1,11 @@
-rs7216389_T,rs2305480_G,reference_count,reference_chromosomes,probability,status,population,source_url
-0,0,466,1006,0.463220675944,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
-0,1,53,1006,0.052683896620,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
-1,0,3,1006,0.002982107356,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
-1,1,484,1006,0.481113320080,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+haplotype,rs7216389_T,rs9303277_C,rs11557467_G,rs12936231_C,rs2290400_T,reference_count,reference_chromosomes,probability,status,population,source_url
+C/T/T/G/C,0,0,0,0,0,498,1006,0.495029821074,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+T/C/G/C/T,1,1,1,1,1,464,1006,0.461232604374,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+C/C/G/C/T,0,1,1,1,1,15,1006,0.014910536779,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+T/T/T/G/T,1,0,0,0,1,8,1006,0.007952286282,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+T/T/G/G/C,1,0,1,0,0,7,1006,0.006958250497,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+T/T/G/C/T,1,0,1,1,1,6,1006,0.005964214712,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+C/C/T/G/C,0,1,0,0,0,4,1006,0.003976143141,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+C/C/G/C/C,0,1,1,1,0,2,1006,0.001988071571,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+T/C/T/G/T,1,1,0,0,1,1,1006,0.000994035785,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
+T/C/G/C/C,1,1,1,1,0,1,1006,0.000994035785,derived,1000 Genomes Phase 3 EUR,https://www.internationalgenome.org/data-portal/data-collection/phase3
