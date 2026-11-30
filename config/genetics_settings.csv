@@ -1,0 +1,7 @@
+parameter,value,unit,status,source,rationale
+neutral_count,30,markers,assumed,README.md,Default size for the discovery task
+neutral_maf_min,0.05,frequency,assumed,Model design,Lower bound for common synthetic markers
+neutral_maf_max,0.45,frequency,assumed,Model design,Upper bound for common synthetic markers
+ormdl3_log_effect,0.20,log relative expression per T,assumed,docs/literature/research-report.md,Illustrative baseline eQTL slope
+gsdmb_log_effect,0.18,log relative expression per T,assumed,docs/literature/research-report.md,Illustrative baseline eQTL slope
+expression_log_sd,0.50,log relative expression,assumed,docs/literature/research-report.md,Illustrative residual standard deviation for both genes

@@ -1,0 +1,6 @@
+"metric","target","observed","approx_95_familywise_limit","independent_pairs","pairs_above_limit","max_pair"
+"phased_D",0.222704528297466,0.2229205375,NA,NA,NA,NA
+"phased_D_prime",0.986786513311409,0.985848255822406,NA,NA,NA,NA
+"phased_r2",0.798006760971095,0.799379431888999,NA,NA,NA,NA
+"dosage_r2",0.798006760971095,0.800429515652168,NA,NA,NA,NA
+"max_abs_independent_dosage_r",NA,0.0425549928259414,0.0390193749623985,527,1,"snp_003 / snp_029"
