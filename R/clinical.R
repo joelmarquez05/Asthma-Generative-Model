@@ -9,8 +9,9 @@
 }
 generate_clinical <- function(genetics, environment,
                               target_rvc = 0.15, target_hrv_wheeze = 0.20,
-                              beta_cdhr3 = log(1.51), beta_17q21 = log(1.20),
-                              beta_rvc = log(2), beta_atopy = log(1.9)) {
+                              beta_cdhr3 = log(1.51), beta_17q21 = log(1.46),
+                              beta_rvc = log(1.30), beta_atopy = log(2.40),
+                              beta_rvc_atopy = 0) {
   cdhr3 <- "rs6967330_A_dosage"
   locus_17q21 <- "rs7216389_T_dosage"
   if (!is.data.frame(genetics) || !all(c(cdhr3, locus_17q21) %in% names(genetics))) {
@@ -44,7 +45,7 @@ generate_clinical <- function(genetics, environment,
     }
   }
   targets <- list(target_rvc, target_hrv_wheeze)
-  effects <- list(beta_cdhr3, beta_17q21, beta_rvc, beta_atopy)
+  effects <- list(beta_cdhr3, beta_17q21, beta_rvc, beta_atopy, beta_rvc_atopy)
   finite_scalar <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x)
   if (!all(vapply(targets, function(x) finite_scalar(x) && x > 0 && x < 1, logical(1)))) {
     stop("The two targets must be probabilities strictly between 0 and 1.")
@@ -58,7 +59,8 @@ generate_clinical <- function(genetics, environment,
   p_rvc <- stats::plogis(rvc_intercept + rvc_score)
   rvc <- stats::rbinom(length(id), size = 1L, prob = p_rvc)
 
-  wheeze_score <- beta_17q21 * genetics[[locus_17q21]] + beta_rvc * rvc + beta_atopy * atopy
+  wheeze_score <- beta_17q21 * genetics[[locus_17q21]] + beta_rvc * rvc +
+    beta_atopy * atopy + beta_rvc_atopy * rvc * atopy
   wheeze_intercept <- .calibrate_clinical_intercept(wheeze_score, target_hrv_wheeze)
   p_wheeze <- stats::plogis(wheeze_intercept + wheeze_score)
   hrv_wheeze <- stats::rbinom(length(id), size = 1L, prob = p_wheeze)
