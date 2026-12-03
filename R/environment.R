@@ -17,8 +17,8 @@
 }
 
 generate_environment <- function(n, id = seq_len(n),
-                                 probabilities = c(female = 0.50, preterm = 0.08,
-                                                   smoke = 0.15, atopy = 0.25),
+                                 probabilities = c(female = 0.487, preterm = 0.08,
+                                                   smoke = 0.145, atopy = 0.25),
                                  or_male_preterm = 1.13, or_smoke_atopy = 1) {
   if (!is.numeric(n) || length(n) != 1L || !is.finite(n) || n < 0 || n != floor(n)) {
     stop("n must be a non-negative integer.")
