@@ -1,58 +1,26 @@
-.environment_conditional_probability <- function(exposed, target, odds_ratio) {
-  if (!length(exposed) || target %in% c(0, 1) || odds_ratio == 1) {
-    return(rep(target, length(exposed)))
-  }
+# Environmental variables for early-onset childhood asthma
 
-  # Set the baseline so the weighted mean of the two groups equals target.
-  share_exposed <- mean(exposed)
-  effect <- log(odds_ratio)
-  weights <- c(1 - share_exposed, share_exposed)
-  scores <- c(0, effect)
-  baseline <- stats::uniroot(
-    function(intercept) sum(weights * stats::plogis(intercept + scores)) - target,
-    interval = stats::qlogis(target) - c(max(scores) + 1, min(scores) - 1),
-    tol = 1e-10
-  )$root
-  stats::plogis(baseline + effect * exposed)
+calibrate_intercept <- function(score, target) {
+  uniroot(function(b0) mean(plogis(b0 + score)) - target, c(-15, 15))$root
 }
 
 generate_environment <- function(n, id = seq_len(n),
-                                 probabilities = c(female = 0.487, preterm = 0.08,
-                                                   smoke = 0.145, atopy = 0.25),
+                                 p_female = 0.487, p_preterm = 0.08,
+                                 p_smoke = 0.145, p_atopy = 0.25,
                                  or_male_preterm = 1.13, or_smoke_atopy = 1) {
-  if (!is.numeric(n) || length(n) != 1L || !is.finite(n) || n < 0 || n != floor(n)) {
-    stop("n must be a non-negative integer.")
-  }
-  if (!is.atomic(id) || !is.null(dim(id)) || length(id) != n ||
-      anyNA(id) || anyDuplicated(id)) {
-    stop("id must contain one unique, non-missing identifier per row.")
-  }
+  female <- rbinom(n, 1, p_female)
 
-  variables <- c("female", "preterm", "smoke", "atopy")
-  if (!is.numeric(probabilities) || !is.null(dim(probabilities)) ||
-      length(probabilities) != length(variables) ||
-      !setequal(names(probabilities), variables) ||
-      any(!is.finite(probabilities) | probabilities < 0 | probabilities > 1)) {
-    stop("Provide probabilities in [0, 1] named female, preterm, smoke and atopy.")
-  }
-  positive_scalar <- function(value) {
-    is.numeric(value) && length(value) == 1L && is.finite(value) && value > 0
-  }
-  if (!positive_scalar(or_male_preterm) || !positive_scalar(or_smoke_atopy)) {
-    stop("Each environmental odds ratio must be a positive finite number.")
-  }
+  # Preterm: higher odds in males (1 - female), calibrated to p_preterm
+  preterm_score <- log(or_male_preterm) * (1 - female)
+  b0_preterm <- calibrate_intercept(preterm_score, p_preterm)
+  preterm <- rbinom(n, 1, plogis(b0_preterm + preterm_score))
 
-  female <- stats::rbinom(n, size = 1L, prob = probabilities[["female"]])
-  p_preterm <- .environment_conditional_probability(
-    exposed = 1L - female, target = probabilities[["preterm"]], odds_ratio = or_male_preterm
-  )
-  preterm <- stats::rbinom(n, size = 1L, prob = p_preterm)
-  smoke <- stats::rbinom(n, size = 1L, prob = probabilities[["smoke"]])
-  p_atopy <- .environment_conditional_probability(
-    exposed = smoke, target = probabilities[["atopy"]], odds_ratio = or_smoke_atopy
-  )
-  atopy <- stats::rbinom(n, size = 1L, prob = p_atopy)
+  smoke <- rbinom(n, 1, p_smoke)
 
-  data.frame(id = id, female = female, preterm = preterm, smoke = smoke, atopy = atopy,
-             stringsAsFactors = FALSE)
+  # Atopy: fixed by default (or_smoke_atopy = 1), optional sensitivity OR = 1.28
+  atopy_score <- log(or_smoke_atopy) * smoke
+  b0_atopy <- calibrate_intercept(atopy_score, p_atopy)
+  atopy <- rbinom(n, 1, plogis(b0_atopy + atopy_score))
+
+  data.frame(id = id, female = female, preterm = preterm, smoke = smoke, atopy = atopy)
 }
